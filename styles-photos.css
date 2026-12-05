@@ -1,0 +1,36 @@
+.dish-art{isolation:isolate;background:#f3e8dc}
+.dish-art img{object-fit:contain;object-position:center;background:#f3e8dc}
+.recipe-cover .catalog-image{display:grid;place-items:center}
+.modal-photo{height:auto;min-height:110px;margin-bottom:22px;border-radius:14px}
+.modal-photo img{position:relative;inset:auto;display:block;width:auto;height:auto;max-width:100%;max-height:min(65vh,540px);margin:auto;grid-area:1/1}
+.hero-art>img{object-fit:contain;object-position:center;background:#f3e8dc}
+.recipe-card:hover .catalog-image img{transform:none}
+.dark .dish-art,.dark .dish-art img{background:#3e3027}
+.filter-summary{max-width:1180px;margin:0 auto 19px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.filter-summary p{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.filter-summary .outline-btn{min-height:38px;padding:8px 12px}
+.catalog-grid .empty-state{grid-column:1/-1}
+.catalog-tools{display:grid;grid-template-columns:minmax(200px,1.4fr) repeat(4,minmax(0,1fr));gap:10px}
+.catalog-tools .search-box,.catalog-tools .select-wrap{min-width:0;width:100%}
+.catalog-tools select{width:100%}
+.catalog-grid{align-items:stretch}
+.recipe-card{display:flex;flex-direction:column}
+.recipe-cover{width:100%;flex:none}
+@media (max-width:960px){.catalog-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-tools .search-box{grid-column:1/-1}}
+#dayPlan .meal-row>p{grid-column:2/-1}
+.wizard-progress[hidden],.hero-art[hidden],.print-week{display:none}
+@media (max-width:1220px){.filter-summary{margin-left:18px;margin-right:18px}}
+@media (max-width:700px){
+  .modal-photo img{max-height:min(60vh,480px)}.recipe-cover{height:clamp(104px,32vw,160px)}
+  .topbar .main-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .filter-summary .outline-btn{min-height:44px}.catalog-tools .search-box{flex-basis:100%}
+  #dayPlan .meal-row>p{grid-column:1}
+}
+@media print{
+  #planView .filter-summary,#planView .week-toolbar,#planView .plan-layout,#recipeModal{display:none!important}
+  #planView .page-heading{margin:0 0 16px;padding:0}
+  .print-week{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 28px}
+  .print-day{break-inside:avoid;border-top:1px solid #aaa;padding:6px 0}
+  .print-day h2{font-size:16px}.print-day ul{padding-left:16px;margin:6px 0}
+  body,.dark .page-heading h1{color:#000;background:#fff}
+}

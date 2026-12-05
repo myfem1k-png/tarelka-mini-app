@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf5ee">
+  <title>Тарелка — меню на неделю</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="styles-overrides.css"><link rel="stylesheet" href="styles-overhaul.css"><link rel="stylesheet" href="styles-photos.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Тарелка — на главную"><span class="brand-mark">◒</span><span>тарелка</span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <button class="nav-link active" data-view="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Главная</button>
+      <button class="nav-link" data-view="plan"><span class="nav-icon" aria-hidden="true">▦</span>Меню<span class="nav-desktop"> на неделю</span></button>
+      <button class="nav-link" data-view="catalog"><span class="nav-icon" aria-hidden="true">▤</span>Рецепты</button>
+    </nav>
+    <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Переключить тему" title="Переключить тему">☼</button></div>
+  </header>
+
+  <main>
+    <section class="view active" id="overviewView">
+      <div class="hero-section">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> домашнее меню</div>
+          <h1>Что готовим <em>на этой неделе?</em></h1>
+          <p>Посмотри пример меню на семь дней или настрой его под себя. Исключи продукты, которые не подходят, — и в подборках останутся только подходящие рецепты.</p>
+          <div class="hero-actions"><button class="primary-btn large" id="startWizard">Настроить меню <span>→</span></button><button class="text-btn" data-view-target="plan">Открыть меню на неделю <span>↗</span></button></div>
+          <div class="hero-note"><span>✦</span> У каждого рецепта есть фото блюда</div>
+        </div>
+        <figure class="hero-art" id="heroDish">
+          <img src="assets/dishes/shakshuka-pepper.jpg" alt="Шакшука со сладким перцем" width="720" height="480">
+          <figcaption class="art-caption"><strong>Из каталога</strong><span>Шакшука со сладким перцем</span><a class="hero-photo-credit" href="https://www.russianfood.com/recipes/recipe.php?rid=151100" target="_blank" rel="noopener noreferrer">Источник фото ↗</a></figcaption>
+        </figure>
+      </div>
+      <div class="stats-strip"><div><strong>7</strong><span>дней без<br>«что приготовить?»</span></div><div><strong id="heroRecipeCount">—</strong><span>рецептов<br>в коллекции</span></div><div><strong>100%</strong><span>блюд<br>с фотографиями</span></div><div class="stats-quote">«План — это не рамки.<br>Это больше свободного времени.» <b>—</b></div></div>
+      <div class="section-heading"><div><span class="eyebrow">как это работает</span><h2>Просто начать. Легко продолжить.</h2></div><span class="section-number">01 <i>/ 03</i></span></div>
+      <div class="steps-grid"><article class="step-card featured"><span class="step-number">01</span><div class="step-icon">◌</div><h3>Выбери порции и приёмы пищи</h3><p>Укажи, для скольких человек готовишь и какие приёмы пищи включить.</p></article><article class="step-card"><span class="step-number">02</span><div class="step-icon">⌁</div><h3>Исключи лишнее</h3><p>Отметь аллергии, нелюбимые блюда и продукты из своего стоп-списка.</p></article><article class="step-card"><span class="step-number">03</span><div class="step-icon">▦</div><h3>Открой меню на неделю</h3><p>У каждого блюда есть фото, список ингредиентов и шаги приготовления.</p></article></div>
+      <section class="editorial-banner"><div><span class="eyebrow">на этой неделе</span><h2>Готовим с интересом,<br>а не по обязанности.</h2><p>Любое блюдо можно заменить. Варианты будут учитывать твои настройки.</p><button class="outline-btn" data-view-target="catalog">Открыть каталог <span>→</span></button></div><div class="banner-stamp">✳<small>вкусно<br>и просто</small></div></section>
+    </section>
+
+    <section class="view" id="wizardView">
+      <div class="wizard-shell"><div class="wizard-top"><button class="back-btn" id="wizardBack" aria-label="Назад">← <span>Назад</span></button><div class="wizard-progress" id="wizardProgress"><div class="progress-track" id="progressBar" aria-hidden="true"></div><span id="wizardStepLabel" aria-live="polite"></span></div><button class="close-wizard" id="closeWizard" aria-label="Закрыть настройку">×</button></div><div id="wizardContent"></div></div>
+    </section>
+
+    <section class="view" id="planView">
+      <div class="page-heading"><div><span class="eyebrow" id="planModeLabel">пример меню</span><h1>Меню на неделю</h1><p id="planSummary"></p></div><div class="heading-actions"><button class="secondary-btn" id="editPlan">⚙ Настроить</button><button class="primary-btn" id="printPlan">Печать <span>↗</span></button></div></div>
+      <div class="filter-summary plan-settings"><p id="planRestrictions"></p><button class="outline-btn" id="editPlanRestrictions">Аллергии и ограничения</button></div>
+      <div class="week-toolbar"><div class="week-tabs" id="dayTabs" aria-label="Дни недели"></div><div class="toolbar-right"><button class="filter-pill active" data-plan-filter="all" aria-pressed="true">Все приёмы</button><button class="filter-pill" data-plan-filter="breakfast" aria-pressed="false">Завтрак</button><button class="filter-pill" data-plan-filter="lunch" aria-pressed="false">Обед</button><button class="filter-pill" data-plan-filter="dinner" aria-pressed="false">Ужин</button><button class="filter-pill" data-plan-filter="snack" aria-pressed="false">Перекус</button></div></div>
+      <div class="plan-layout"><div class="day-plan" id="dayPlan"></div><aside class="plan-aside"><div class="aside-card accent"><span class="eyebrow">план на каждый день</span><h3>Одно блюдо не подходит?</h3><p>Нажми «Заменить» рядом с ним. В списке будут только рецепты, которые подходят по твоим ограничениям.</p><button class="outline-btn" data-view-target="catalog">В каталог рецептов →</button></div><div class="aside-card"><div class="aside-card-head"><h3>Твоя неделя</h3><span aria-hidden="true">↗</span></div><div class="mini-stat"><strong id="statMeals">—</strong><span>блюд в плане</span></div><div class="mini-stat"><strong id="statTime">—</strong><span>суммарное время по рецептам</span></div></div></aside></div>
+      <div class="print-week" id="printWeek"></div>
+    </section>
+
+    <section class="view" id="catalogView">
+      <div class="page-heading compact"><div><span class="eyebrow">коллекция рецептов</span><h1>Каталог рецептов</h1><p>Домашние блюда с фотографиями, ингредиентами и пошаговыми рецептами.</p></div><div class="catalog-count"><strong id="recipeCount" aria-live="polite">0</strong><span id="recipeCountLabel">рецептов<br>в коллекции</span></div></div>
+      <div class="filter-summary"><p id="catalogRestrictions"></p><button class="outline-btn" id="editCatalogRestrictions">Аллергии и ограничения</button></div>
+      <div class="catalog-tools">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="recipeSearch" aria-label="Найти блюдо или продукт" placeholder="Найти блюдо или продукт…"></label>
+        <div class="select-wrap"><select id="mealFilter" aria-label="Приём пищи"><option value="all">Все приёмы пищи</option><option value="breakfast">Завтрак</option><option value="lunch">Обед</option><option value="dinner">Ужин</option><option value="snack">Перекус</option></select></div>
+        <div class="select-wrap"><select id="equipmentFilter" aria-label="Техника"><option value="all">Любая техника</option><option value="stove">Плита</option><option value="oven">Духовка</option><option value="microwave">Микроволновка</option><option value="multicooker">Мультиварка</option><option value="blender">Блендер</option><option value="waffleiron">Вафельница</option><option value="none">Без готовки</option></select></div>
+        <div class="select-wrap"><select id="catalogSort" aria-label="Сортировка"><option value="default">По умолчанию</option><option value="new">Сначала новинки</option><option value="quick">Сначала быстрые</option><option value="name">По названию</option><option value="asc">Меньше ккал сначала</option><option value="desc">Больше ккал сначала</option></select></div>
+        <div class="select-wrap"><select id="catalogSource" aria-label="Источник рецепта"><option value="all">Все источники</option></select></div>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div><div class="modal-backdrop" id="recipeModal"><div class="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><div id="modalBody"></div></div></div>
+  <script src="recipes.js"></script><script src="recipes-home.js"></script><script src="recipes-sources-new.js"></script><script src="recipes-expanded.js"></script><script src="recipes-bonus.js"></script><script src="recipe-sources.js"></script><script src="dish-photos.js"></script><script src="recipes-expanded-photos.js"></script><script src="recipe-rules.js"></script><script src="app.js"></script>
+</body>
+</html>
